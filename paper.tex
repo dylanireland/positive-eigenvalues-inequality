@@ -1,0 +1,712 @@
+% Graphs with few negative eigenvalues. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Graphs with few negative eigenvalues}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\NPO}{\mathrm{NPO}}
+\newcommand{\np}{n^+}
+\newcommand{\nz}{n^0}
+\newcommand{\nm}{n^-}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\had}{\circ}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Graphs with few negative eigenvalues]{Graphs with few negative eigenvalues}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C50, 15A42, 05D10}
+\keywords{adjacency matrix, eigenvalues, inertia of a graph, absolute bound, random hyperplanes, log-rank problem}
+
+\begin{document}
+
+\begin{abstract}
+Let $f(q)$ be the largest number of vertices of a graph whose adjacency matrix has at most $q$ nonpositive eigenvalues. Mohar asked
+whether $f(q)=O(q^2)$. Elphick, Kumar, Pragada and Jung Spier showed in 2026 that $f(q)$ is at least of order $q^{7/3}$ for infinitely
+many $q$, while the known upper bounds are exponential. We prove that $f(q)\le2^{O(\sqrt q\log q)}$. So a graph with $q\ge2$ negative
+eigenvalues has at most $2^{O(\sqrt q\log q)}$ positive ones. The proof uses a method of Lovett and Rothvoss for the log-rank problem
+and halves the number of negative eigenvalues again and again. For small $q$ we prove an inequality: if $\lambda_2,\dots,\lambda_p$ are
+the positive eigenvalues of a graph except the largest one, and $q$ is the number of negative ones, then
+$(\lambda_2+\dots+\lambda_p)^2\le\binom{q+2}2(\lambda_2^2+\dots+\lambda_p^2)$. The constant is asymptotically best possible. Together with
+the determinant this gives $f(5)\le33$ and $f(6)\le63$, where bounds for Ramsey numbers give $201$ and $701$. With the value $f(5)=21$,
+which was found by computer, it gives $f(6)\le49$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Positive and negative eigenvalues}
+
+All graphs in this paper are finite and have no loops or multiple edges. The adjacency matrix $A(G)$ of a graph $G$ has the entry
+$a_{uv}=1$ if the vertices $u$ and $v$ are adjacent, and $a_{uv}=0$ otherwise. In particular $a_{uu}=0$. The eigenvalues of $G$ are the
+eigenvalues of this symmetric matrix, counted with multiplicity. They are real, and their sum is the trace, which is $0$. We write
+$\np(G)$, $\nz(G)$ and $\nm(G)$ for the numbers of positive, zero and negative eigenvalues, and $k(G)=\nz(G)+\nm(G)$ for the number of
+nonpositive ones.
+
+Here are three examples. The complete graph $K_n$ has the eigenvalue $n-1$ once and $-1$ with multiplicity $n-1$, so $k(K_n)=n-1$. A
+graph with $n$ vertices and without edges has only the eigenvalue $0$, so its number $k$ is $n$. The pentagon has the eigenvalues $2$,
+$(\sqrt5-1)/2$ (twice) and $-(\sqrt5+1)/2$ (twice), so only two of its five eigenvalues are not positive.
+
+How many vertices can a graph have if only a few of its eigenvalues are not positive? Let $f(q)$ be the largest number of vertices of a
+graph $G$ with $k(G)\le q$. If $H$ is an induced subgraph of $G$, then $k(H)\le k(G)$. So a graph with $k(G)\le q$ contains neither
+$K_{q+2}$ nor $q+1$ vertices without an edge between them, and by Ramsey's theorem $f(q)$ is finite. In an equivalent form, as the largest
+rank of a graph with at most $q$ negative eigenvalues, this function was introduced by Akbari, Cameron and Khosrovshahi \cite{ACK}, see
+\cite[Section 5]{ABDLR}. Charles, Farber, Johnson and Kennedy-Shaffer \cite{CFJK} write $\NPO(k)$ for the
+smallest $n$ such that every graph with at least $n$ vertices has at least $k$ nonpositive eigenvalues. So
+\[
+  \NPO(k)=f(k-1)+1 .
+\]
+The question has a second form, which goes back to Torga\v{s}ev \cite{T}: how many positive eigenvalues can a graph with $q$ negative
+eigenvalues have? The answer is $f(q)-q$, see \cite[Section 2]{EKPS} and Lemma~\ref{lem:basic}(d).
+
+\subsection{What was known}
+
+Charles, Farber, Johnson and Kennedy-Shaffer \cite{CFJK} proved that $f(1),\dots,f(4)$ are $2,5,9,15$, and that
+\begin{equation}\label{eq:known}
+  \frac{(q+1)(q+2)}2\le f(q)<R(q+1,q+2)\qquad(q\ge4),
+\end{equation}
+where $R$ denotes the Ramsey numbers. The lower bound comes from a graph $W(k)$ with $k=q+1$. Its vertices are $k$ points and the
+$k(k-1)/2$ pairs of these points. Any two points are adjacent, two pairs are adjacent if they are disjoint, and a point is adjacent to
+the pairs that contain it. The upper bound can be sharpened a little to $f(q)<R(K_{q+2}-e,K_{q+1})$, where $K_{q+2}-e$ is a complete
+graph without one edge \cite[Section 5]{ABDLR}. For $q=5$ this gives $f(5)\le201$. The companion paper \cite{Ir} shows with a computer
+that $f(5)=21$.
+
+Mohar asked whether $f(q)=O(q^2)$. In September 2026 Elphick, Kumar, Pragada and Jung Spier \cite[Theorem 1.5]{EKPS} showed that this is
+not so: for infinitely many $q$ there are graphs with $q$ negative eigenvalues, without the eigenvalue $0$, that have at least
+$c\,q^{7/3}$ positive ones. From above much less was known. According to \cite{EKPS}, only an upper bound that is exponential in $q$ was
+known. Bounds of this kind follow from \eqref{eq:known}, and the best one that we know uses that $R(k,k)\le3.8^k$ for large $k$,
+see \cite[Section 2]{R}. Whether $f(q)$ is bounded by a polynomial in $q$ is posed as a problem in \cite{AEKPT} and \cite{EKPS}.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:growth}
+There is a constant $C$ such that $f(q)\le2^{C\sqrt q\log q}$ for all $q\ge2$. In other words, $\NPO(k)=2^{O(\sqrt k\log k)}$, and every
+graph with $q\ge2$ negative eigenvalues has at most $2^{C\sqrt q\log q}$ positive ones.
+\end{theorem}
+
+We do not know an earlier upper bound that is not exponential in $q$. The theorem does not decide whether there is a polynomial bound.
+
+\begin{theorem}\label{thm:inequality}
+Let $G$ be a graph with at least one edge, let $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_p$ be its positive eigenvalues, and let $q$ be the
+number of its negative ones. Then
+\begin{equation}\label{eq:main}
+  (\lambda_2+\dots+\lambda_p)^2\le\frac{(q+1)(q+2)}2\,\bigl(\lambda_2^2+\dots+\lambda_p^2\bigr).
+\end{equation}
+\end{theorem}
+
+For $N$ equal numbers the square of the sum is $N$ times the sum of the squares, and for unequal numbers the factor is smaller. In this
+sense the positive eigenvalues without the largest one count for at most $(q+1)(q+2)/2$ eigenvalues, however many there are. For example,
+the pentagon has $q=2$, and $\lambda_2=\lambda_3=(\sqrt5-1)/2$. The left side of \eqref{eq:main} is $(\sqrt5-1)^2=1.527\dots$, and the
+right side is $6\cdot2\cdot(\sqrt5-1)^2/4=4.583\dots$.
+
+\begin{theorem}\label{thm:small}
+\textup{(a)} $f(5)\le33$, $f(6)\le63$, $f(7)\le114$, $f(8)\le208$ and $f(9)\le384$.
+
+\textup{(b)} $f(6)\le49$, $f(7)\le98$, $f(8)\le185$, $f(9)\le353$ and $f(10)\le710$.
+\end{theorem}
+
+Part (a) uses the value $f(4)=15$ from \cite{CFJK}. Part (b) uses the value $f(5)=21$ from the companion paper \cite{Ir}, which is a computer
+result. The other results of this paper do not depend on \cite{Ir}. Table~\ref{tab:bounds} compares the two parts with the bounds from Ramsey numbers
+and goes a little further. Theorem~\ref{thm:growth} is proved in Section~\ref{sec:growth}, which does not need Sections~\ref{sec:inequality}
+and~\ref{sec:small}.
+
+\subsection{Methods and related work}\label{sec:related}
+
+The proof of Theorem~\ref{thm:growth} is close to the work on the log-rank problem in communication complexity. We write the adjacency
+matrix as $Y-W$ with positive semidefinite matrices $Y$ and $W$, where $W$ has rank $q$. As the trace of the adjacency matrix is $0$, the
+two traces are equal, and since $W$ has small rank, they are small. So the entries of the adjacency matrix are inner products of short
+vectors. For such matrices Lovett \cite{L} found large sets $X$ and $Y$ of rows and columns such that almost all entries in $X\times Y$ are
+equal. Rothvoss \cite{Ro} gave a short proof with random hyperplanes, which we use (Lemma~\ref{lem:rectangle}). Between two sets of
+vertices with this property the numbers of negative eigenvalues nearly add up, so one of the two sets has only about half of them. This is
+similar to the recursion for the rank of Nisan and Wigderson \cite{NW}. One difficulty is new. For matrices of small rank one can get rid
+of the few exceptional entries (Gavinsky and Lovett, see \cite{L}), but our matrices have large rank. Instead we show that many negative
+eigenvalues that are not too small can already be seen in a small set of vertices (Lemma~\ref{lem:sample}), and small sets can avoid the
+exceptional entries.
+
+Theorem~\ref{thm:inequality} is a relative of the absolute bound for strongly regular graphs of Delsarte, Goethals and Seidel \cite{DGS}, which
+says that a strongly regular graph with $q$ negative eigenvalues has at most $q(q+1)/2$ positive ones, see \cite[Section 1]{AEKPT}. Akbari,
+Elphick, Kumar, Pragada and Tang \cite{AEKPT} conjectured that this holds for all graphs, but the graphs $W(k)$ and those of \cite{EKPS} show
+that it does not. Theorem~\ref{thm:inequality} says what remains true for all graphs: if there are more positive eigenvalues, they cannot be
+of similar size. The proof uses entrywise products like the proofs of the absolute bound. Such products of matrices made from the adjacency
+matrix were used before for bounds on single eigenvalues of regular graphs \cite{BRST,Ih} and on sums of the large eigenvalues of graphs
+without very negative ones \cite{JMTZ}. We have not found inequality \eqref{eq:main} in the literature.
+
+\section{Tools}\label{sec:tools}
+
+For a real symmetric matrix $M$ let $\np(M)$, $\nz(M)$, $\nm(M)$ be the numbers of its positive, zero and negative eigenvalues and
+$k(M)=\nz(M)+\nm(M)$. The following facts are standard.
+\begin{enumerate}
+\item[(F1)] $\nm(M)$ is the largest dimension of a space of vectors on which the form $x^TMx$ is negative for $x\ne0$, and $k(M)$ is the
+largest dimension of a space on which it is nowhere positive. The same is true for $\np(M)$ with the opposite sign. So for a principal
+submatrix $M'$ of $M$ none of the numbers $\np$, $\nm$ and $k$ is larger than for $M$.
+\item[(F2)] If $M=B+C$, where $B$ is positive semidefinite of rank at most $R$ and $x^TCx\le0$ for all $x$, then $\np(M)\le R$. Indeed, the
+form $x^TMx$ is nowhere positive on the kernel of $B$.
+\item[(F3)] If $D$ is invertible, then $DMD^T$ has the same numbers $\np$, $\nz$ and $\nm$ as $M$ (Sylvester).
+\end{enumerate}
+A vertex $u\ne v$ that is not adjacent to $v$ is called a non-neighbor of $v$.
+
+\begin{lemma}\label{lem:basic}
+Let $G$ be a graph and $q\ge1$.
+
+\textup{(a)} $f(q)\ge f(q-1)+2$, where $f(0)=0$.
+
+\textup{(b)} If $k(G)\le q$, then every vertex of $G$ has at most $f(q-1)$ non-neighbors.
+
+\textup{(c)} If $k(G)\le q$ and $G$ has at least $f(q-1)+2$ vertices, then $\nz(G)=0$ and $\nm(G)=q$.
+
+\textup{(d)} If $\nm(G)=q$, then $\np(G)\le f(q)-q$.
+\end{lemma}
+
+\begin{proof}
+(a) Add a component $K_2$ to a graph. It has the eigenvalues $1$ and $-1$.
+
+(b) Let $H$ be the graph on the non-neighbors of $v$. On $v$ and $H$ together the graph has the eigenvalues of $H$ and in addition the
+eigenvalue $0$, because $v$ is isolated there. So $k(H)+1\le k(G)\le q$.
+
+(c) and (d) use that $G$ has an induced subgraph $S$ with $\np(S)=\np(G)$, $\nm(S)=\nm(G)$ and $\nz(S)=0$ \cite[Lemma 2.3]{EKPS}. Indeed, a
+symmetric matrix of rank $r$ has a nonsingular principal submatrix of order $r$, and by (F1) its numbers $\np$ and $\nm$ cannot be larger
+than those of the whole matrix. As both pairs have the sum $r$, they are equal.
+
+For (d) we have $k(S)=q$, so $S$ has at most $f(q)$ vertices, and it has $\np(G)+q$ of them. For (c) let $n$ be the number of vertices of
+$G$ and $z=\nz(G)$. Then $S$ has $n-z$ vertices and $k(S)=\nm(G)\le q-z$, so $n-z\le f(q-z)$. If $z\ge1$, then $f(q-z)\le f(q-1)-2(z-1)$ by
+(a), and $n\le f(q-1)-z+2\le f(q-1)+1$. If $z=0$ and $\nm(G)\le q-1$, then $n\le f(q-1)$. Both contradict the assumption.
+\end{proof}
+
+\section{The inequality}\label{sec:inequality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inequality}]
+Let $z$ be a unit eigenvector for $\lambda_1$, let $Y$ be the sum of $\lambda_ie_ie_i^T$ over $i=2,\dots,p$, and let $W$ be the sum of
+$\nu_jg_jg_j^T$ over $j=1,\dots,q$. Here $-\nu_1,\dots,-\nu_q$ are the negative eigenvalues, and $z$, the $e_i$ and the $g_j$ are orthonormal
+eigenvectors. Then $A(G)=\lambda_1zz^T+Y-W$. We put
+\[
+  X=W-\lambda_1zz^T,\qquad\text{so that}\qquad A(G)=Y-X .
+\]
+Let $y_v=Y_{vv}\ge0$. Since $A(G)$ has the diagonal $0$, we have $X_{vv}=y_v$ and $X_{uv}=Y_{uv}-a_{uv}$ for $u\ne v$. Let $\had$ denote the
+entrywise product of matrices or vectors, and let
+\[
+  M=X\had X+X .
+\]
+The idea is that $x^2+x$ is small if $x$ is close to $0$ or to $-1$. In our case
+\begin{equation}\label{eq:entries}
+  M_{vv}=y_v(1+y_v),\qquad M_{uv}=\begin{cases}Y_{uv}(Y_{uv}+1)&\text{if $u\ne v$ are not adjacent,}\\ (Y_{uv}-1)Y_{uv}&\text{if $u$ and $v$ are
+  adjacent.}\end{cases}
+\end{equation}
+So $|M_{uv}|\le|Y_{uv}|(1+|Y_{uv}|)$ for $u\ne v$.
+
+\emph{$M$ has at most $R=(q+1)(q+2)/2$ positive eigenvalues.} With $x_0=\lambda_1^{1/2}z$ and $x_j=\nu_j^{1/2}g_j$ we have
+$X=\sum_jx_jx_j^T-x_0x_0^T$, where $j$ runs from $1$ to $q$. Since $(xx^T)\had(yy^T)=(x\had y)(x\had y)^T$,
+\[
+  M=\Bigl[\sum_{i=1}^q\sum_{j=1}^q(x_i\had x_j)(x_i\had x_j)^T+(x_0\had x_0)(x_0\had x_0)^T+\sum_{j=1}^qx_jx_j^T\Bigr]
+   -\Bigl[2\sum_{j=1}^q(x_0\had x_j)(x_0\had x_j)^T+x_0x_0^T\Bigr].
+\]
+Both brackets are positive semidefinite. In the double sum the pairs $(i,j)$ and $(j,i)$ belong to the same vector. So the first bracket
+has rank at most $q(q+1)/2+1+q=R$, and (F2) shows that $\np(M)\le R$.
+
+\emph{Scaling.} Let $D$ be the diagonal matrix with the entries $(1+y_v)^{-1/2}$, and let $N=DMD$. By (F3), $\np(N)\le R$. By
+\eqref{eq:entries}, $N_{vv}=y_v=Y_{vv}$. Since $Y$ is positive semidefinite, $|Y_{uv}|\le\sqrt{y_uy_v}$, and by the inequality of Cauchy and
+Schwarz
+\[
+  1+|Y_{uv}|\le1\cdot1+\sqrt{y_u}\sqrt{y_v}\le\sqrt{(1+y_u)(1+y_v)} .
+\]
+So for $u\ne v$ we have $|N_{uv}|\le|Y_{uv}|(1+|Y_{uv}|)/\sqrt{(1+y_u)(1+y_v)}\le|Y_{uv}|$.
+
+\emph{Conclusion.} Let $\mu_1,\dots,\mu_l$ be the positive eigenvalues of $N$. We have $l\le R$, and therefore
+\[
+  \tr Y=\tr N\le\sum_i\mu_i\le\sqrt R\,\Bigl(\sum_i\mu_i^2\Bigr)^{1/2}\le\sqrt R\,\Bigl(\sum_{u,v}N_{uv}^2\Bigr)^{1/2}
+  \le\sqrt R\,\Bigl(\sum_{u,v}Y_{uv}^2\Bigr)^{1/2}=\sqrt{R\,\tr Y^2} .
+\]
+Since $\tr Y=\lambda_2+\dots+\lambda_p$ and $\tr Y^2=\lambda_2^2+\dots+\lambda_p^2$, this is \eqref{eq:main}.
+\end{proof}
+
+\begin{remark}\label{rem:all}
+With $X=W$ and with the whole positive part of $A(G)$ in the place of $Y$, the same proof shows that
+$(\lambda_1+\dots+\lambda_p)^2\le\frac{q(q+3)}2(\lambda_1^2+\dots+\lambda_p^2)$. In this case $M$ itself is positive semidefinite.
+\end{remark}
+
+\subsection*{How good is the constant?} We compare the two sides of \eqref{eq:main} by their quotient, which is at most $1$. Let $m\ge5$, and
+let $K(m,2)$ be the graph whose vertices are the pairs of $m$ points, where two pairs are adjacent if they are disjoint. For $m=5$ this is the
+Petersen graph. It has the eigenvalues $\binom{m-2}2$ (once), $1$ (with multiplicity $m(m-3)/2$) and $-(m-3)$ (with multiplicity $m-1$), see
+\cite{BH}. So $q=m-1$, and the quotient is
+\[
+  \frac{m(m-3)/2}{m(m+1)/2}=\frac{m-3}{m+1}=\frac{q-2}{q+2} .
+\]
+It tends to $1$. Hence the factor $(q+1)(q+2)/2$ in \eqref{eq:main} is asymptotically best possible, and for $q\ge4$ it cannot be replaced by a
+number below $(q+1)(q-2)/2$.
+
+If a strongly regular graph attains the absolute bound, then it has $q(q+1)/2-1$ equal positive eigenvalues besides the largest one, and the
+quotient is $(q-1)/(q+1)$. Examples are the pentagon with $1/3$, the graph of the $27$ lines on a cubic surface (eigenvalues $10$, $1$ and
+$-5$ with multiplicities $1$, $20$ and $6$) with $5/7$, and the McLaughlin graph ($112$, $2$ and $-28$ with multiplicities $1$, $252$ and
+$22$) with $21/23$.
+
+The graphs $W(k)$ have more positive eigenvalues for their number of negative ones, but the quotient is not close to $1$. For example, $W(7)$ has the
+positive eigenvalues $12$, $4$, $1$ ($14$ times) and $(\sqrt{29}-5)/2$ ($6$ times) and six negative ones. The left side of \eqref{eq:main} is
+$19.15\dots^2=366.9\dots$ and the right side is $28\cdot30.22\dots=846.2\dots$, so the quotient is $0.433\dots$. The eigenvalue $4$ is much
+larger than the others.
+
+If $\lambda_2,\dots,\lambda_p$ are all equal, more is known: for a graph without the eigenvalue $0$ a theorem of Bell and Rowlinson \cite{BR} on
+the multiplicity of an eigenvalue gives $p-1\le q(q+1)/2$ in this case, while \eqref{eq:main} gives $p-1\le(q+1)(q+2)/2$.
+
+\section{Explicit bounds}\label{sec:small}
+
+\subsection{One step}
+
+The determinant of the adjacency matrix is an integer. So if a graph has many positive eigenvalues and none of them is $0$, they cannot all be
+small. On the other hand their sum is limited by the few negative eigenvalues. This contradiction becomes stronger if the positive eigenvalues
+cannot be nearly equal.
+
+\begin{lemma}\label{lem:product}
+Let $1\le m\le N$ with $N\ge2$, and let $t_1,\dots,t_N$ be positive numbers with the sum $1$ and with $t_1^2+\dots+t_N^2\ge1/m$. Then
+\[
+  t_1t_2\cdots t_N\le\Pi(N,m):=a\Bigl(\frac{1-a}{N-1}\Bigr)^{N-1},\qquad
+  a=\frac1N+\sqrt{\Bigl(\frac1m-\frac1N\Bigr)\frac{N-1}N} .
+\]
+\end{lemma}
+
+\begin{proof}
+We fix the sum of squares $w\ge1/m$. If $w=1$, then one of the numbers is $1$, which is impossible. So $w<1$, and there is a largest product, and all
+its factors are positive. Let $x\le x'\le x''$ be three of the numbers. If they are changed in such a way that their sum $e_1$ and the sum of
+their squares stay the same, then $e_2=xx'+xx''+x'x''$ stays the same as well, and they are the zeros of $T^3-e_1T^2+e_2T-e_3$ with
+$e_3=xx'x''$. The largest $e_3$ for which this polynomial has three real zeros is the value of $T^3-e_1T^2+e_2T$ at its local maximum. For this
+$e_3$ the two smaller zeros coincide, and all zeros are positive because $e_1,e_2,e_3>0$. So $x=x'$ if the product of all numbers is as large
+as possible. This holds for any three of the numbers. Hence all of them except the largest one are equal: there are $N-1$ numbers $b$ and one
+number $a_1\ge b$. Put $a_1=\frac1N+x$ with $x\ge0$. From $a_1+(N-1)b=1$ we get
+\[
+  w=a_1^2+\frac{(1-a_1)^2}{N-1}=\frac1N+\frac N{N-1}\,x^2 .
+\]
+So $a_1$ grows with $w$. The product $a_1\bigl(\frac{1-a_1}{N-1}\bigr)^{N-1}$ falls with $a_1$ for $a_1\ge1/N$, because its logarithm has the
+derivative $\frac1{a_1}-\frac{N-1}{1-a_1}\le0$. So $w=1/m$ is the best case, and then $a_1=a$.
+\end{proof}
+
+\begin{proposition}\label{prop:step}
+Let $q\ge3$, $F\ge f(q-1)$ and $n\ge F+2$ be integers. Put
+\[
+  d=n-1-F,\quad N=n-q-1,\quad m=\min\Bigl(N,\frac{(q+1)(q+2)}2\Bigr),\quad c=\frac qm,\quad h=\max(0,q(n-2d)),
+\]
+and let $d<qn/(q+1)$. Let $P_0$ be the positive solution of $(d+P)^2+cP^2=qd(n-d)$. If
+\begin{equation}\label{eq:slope}
+  N\Bigl(1-\frac h{2d}\Bigr)>(1+c)\sqrt{\frac{q(n-d)}d}+\frac{qh}{2d}+qc
+\end{equation}
+and
+\begin{equation}\label{eq:det}
+  d\cdot P_0^N\cdot\Pi(N,m)\cdot\Bigl(\frac{d+P_0}q\Bigr)^q<1,
+\end{equation}
+then $f(q)\le n-1$, that is, $\NPO(q+1)\le n$.
+\end{proposition}
+
+\begin{proof}
+A graph with more than $n$ vertices and $k\le q$ has an induced subgraph with $n$ vertices and $k\le q$. So suppose that there is a graph $G$ with
+exactly $n$ vertices and $k(G)\le q$. By Lemma~\ref{lem:basic}(c) it has no eigenvalue $0$, $q$ negative eigenvalues and $n-q=N+1$ positive ones.
+By Lemma~\ref{lem:basic}(b) every vertex has degree at least $n-1-F=d$. By Lemma~\ref{lem:basic}(a) we have $f(q-1)\ge2(q-1)$, so $N\ge q-1\ge2$.
+
+Let $L$ be the largest eigenvalue, let $P$ and $Q$ be the sum and the sum of the squares of the $N$ other positive eigenvalues, and let $s=L+P$. It is
+well known that $L$ is at least the mean degree $\bar d$. So $L\ge\bar d\ge d$. The trace of $A(G)$ is $0$, so the negative eigenvalues have the sum
+$-s$, and the sum of their squares is at least $s^2/q$. The trace of $A(G)^2$ is $n\bar d\le nL$. Finally $Q\ge P^2/m$, by the inequality of Cauchy and
+Schwarz if $m=N$ and by Theorem~\ref{thm:inequality} otherwise. Together $L^2+P^2/m+s^2/q\le nL$, or
+\begin{equation}\label{eq:trace}
+  (L+P)^2+cP^2\le qL(n-L) .
+\end{equation}
+In particular $L^2<qL(n-L)$, so $L<qn/(q+1)$. For $L$ in this range let $P(L)$ be the positive solution $P$ of the equation that belongs to
+\eqref{eq:trace}. Then $P\le P(L)$.
+
+The determinant of $A(G)$ is an integer different from $0$. By Lemma~\ref{lem:product}, applied to the $N$ other positive eigenvalues divided by $P$, and by
+the inequality between the arithmetic and the geometric mean for the $q$ negative ones,
+\[
+  0\le\ln|\det A(G)|\le g(L):=\ln L+N\ln P(L)+\ln\Pi(N,m)+q\ln\frac{L+P(L)}q .
+\]
+Now we show that $g$ falls for $d\le L<qn/(q+1)$. Then $0\le g(L)\le g(d)$, which contradicts \eqref{eq:det}. Write $P=P(L)$, $s=L+P$ and
+$\kappa=q(n-2L)$, so $\kappa\le h$. Differentiation of $(L+P)^2+cP^2=qL(n-L)$ gives
+\[
+  P'=\frac{\kappa/2-s}{s+cP},\qquad s'=\frac{\kappa/2+cP}{s+cP},\qquad
+  (s+cP)\,g'(L)=\frac{s+cP}L-\frac{N(s-\kappa/2)}P+\frac{q(\kappa/2+cP)}s .
+\]
+We have $P<s$ and $d\le L\le s\le\sqrt{qL(n-L)}$, and \eqref{eq:slope} implies $h<2d\le2s$. So
+\[
+  \frac{s+cP}L\le(1+c)\sqrt{\frac{q(n-L)}L}\le(1+c)\sqrt{\frac{q(n-d)}d},\qquad
+  \frac{N(s-\kappa/2)}P\ge N\Bigl(1-\frac h{2s}\Bigr)\ge N\Bigl(1-\frac h{2d}\Bigr),
+\]
+and the last term is at most $qh/(2d)+qc$. By \eqref{eq:slope}, $g'(L)<0$.
+\end{proof}
+
+\subsection{The table}
+
+We use the proposition again and again: the bound for $f(q)$ in one row is the number $F$ of the next row. Table~\ref{tab:bounds} shows the
+results, first with the start $f(4)=15$ from \cite{CFJK} and then with the start $f(5)=21$ from \cite{Ir}. If $n$ is replaced by $n-1$, then one of the
+two conditions fails in every row. In all rows
+$m=(q+1)(q+2)/2$. The number $g$ is the logarithm of the left side of \eqref{eq:det}. The last column contains the bound
+$R(K_{k+1}-e,K_k)$ from \cite[Section 5]{ABDLR} with the values of the survey \cite[Tables Ib and IIIa]{R}. For $k=10$ and $k=11$ it is the bound for
+$R(k,k+1)$ that follows from Table~Ib and $R(k,l)\le R(k-1,l)+R(k,l-1)$. Theorem~\ref{thm:small} is contained in the table.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{from $f(4)=15$} & \multicolumn{2}{c}{from $f(5)=21$} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$k$ & $\NPO(k)\ge$ & $\NPO(k)\le$ & $g$ & $\NPO(k)\le$ & $g$ & Ramsey numbers\\
+\midrule
+6 & 22 & 34 & $-0.0453$ & 22 & & 202\\
+7 & 29 & 64 & $-0.4683$ & 50 & $-0.2059$ & 702\\
+8 & 37 & 115 & $-1.1392$ & 99 & $-0.5681$ & 2504\\
+9 & 46 & 209 & $-2.9415$ & 186 & $-0.4283$ & 8675\\
+10 & 56 & 385 & $-0.1014$ & 354 & $-0.3018$ & 30695\\
+11 & 67 & 763 & $-0.1933$ & 711 & $-0.0078$ & 117552\\
+12 & 79 & 1648 & $-0.5012$ & 1545 & $-0.3207$ & \\
+13 & 92 & 3906 & $-0.1726$ & 3672 & $-0.2161$ & \\
+14 & 106 & 10181 & $-0.1817$ & 9582 & $-0.1691$ & \\
+\bottomrule
+\end{tabular}
+\caption{Bounds for $\NPO(k)=f(k-1)+1$. The lower bounds are those in \eqref{eq:known}. The fourth and the sixth column show how far \eqref{eq:det} is from
+equality.}
+\label{tab:bounds}
+\end{table}
+
+Every row can be checked without rounding errors. The left side of \eqref{eq:det} grows with $P_0$ and falls with the number $a$ in
+Lemma~\ref{lem:product}. If we replace $P_0$ by a slightly larger fraction and $a$ by a slightly smaller one, \eqref{eq:det} becomes a comparison of two
+integers. The program \file{verify.py} does this for all rows.
+
+The effect of Theorem~\ref{thm:inequality} is seen if we put $m=N$, which means that only the inequality of Cauchy and Schwarz is used. Then the bounds
+that start from $f(5)=21$ become $54$, $123$, $276$, $641$ and $1585$ for $k=7,\dots,11$.
+
+\subsection{An example for a pocket calculator}
+
+We show that $\NPO(7)\le50$ if $f(5)=21$. Here $q=6$, $F=21$ and $n=50$, so $d=28$, $N=43$, $m=28$, $c=3/14$ and $h=0$. A graph with $50$ vertices and
+$k\le6$ would have $6$ negative and $44$ positive eigenvalues, and all degrees would be at least $28$.
+
+The right side of \eqref{eq:slope} is $\frac{17}{14}\sqrt{\frac{6\cdot22}{28}}+\frac{18}{14}<1.215\cdot2.172+1.286<3.93$, which is less than $43$. The
+equation for $P_0$ is $(28+P)^2+\frac3{14}P^2=6\cdot28\cdot22=3696$. For $P=31.07$ the left side is $3489.26\dots+206.85\dots>3696$. So $P_0<31.07$. The number
+$a$ in Lemma~\ref{lem:product} is $(4+\sqrt{360})/172=0.133568\dots$, the positive zero of $86a^2-4a-1$. So the logarithms of the four factors in \eqref{eq:det}
+satisfy
+\begin{align*}
+  \ln28&<3.3323, & 43\ln31.07&<147.7585,\\
+  \ln a+42\ln\tfrac{1-a}{42}&<-165.0168, & 6\ln\tfrac{59.07}6&<13.7218 .
+\end{align*}
+Their sum is less than $-0.2042$, and \eqref{eq:det} holds.
+
+\begin{remark}\label{rem:count}
+A simple count gives a weaker bound without any estimate of eigenvalues:
+\begin{equation}\label{eq:count}
+  f(q)\le q+1+2f(q-1)+f(q-2)+f(q-3)+\dots+f(1)\qquad(q\ge2).
+\end{equation}
+Let $k(G)\le q$. Choose vertices $v_0,v_1,\dots,v_t$ one after the other, each one adjacent to all vertices before it, until no vertex is adjacent to all
+of them. They form a complete graph with $t$ negative eigenvalues, so $t\le q$. Every other vertex belongs to exactly one of the sets $D_i$, where $D_i$
+contains the vertices that are adjacent to $v_0,\dots,v_{i-1}$, but not to $v_i$. By Lemma~\ref{lem:basic}(b), $|D_0|\le f(q-1)$. Let $i\ge1$. The
+adjacency matrix $B$ of the complete graph on $v_0,\dots,v_i$ has the inverse $\frac1iJ-I$, where all entries of $J$ are $1$. Every vertex of $D_i$ has
+the same vector $b$ of entries in the rows of $v_0,\dots,v_i$, namely $i$ ones and a zero, and $b^TB^{-1}b=i^2/i-i=0$. So the Schur complement of $B$ in the
+graph on $v_0,\dots,v_i$ and $D_i$ is just the adjacency matrix of $D_i$, and by a theorem of Haynsworth the numbers $\np$, $\nz$, $\nm$ of the whole matrix are
+the sums of those of $B$ and of the Schur complement. Since $B$ has $i$ negative eigenvalues, the graph on $D_i$ has at most $q-i$
+nonpositive ones, and $|D_i|\le f(q-i)$. The sum over all $i$ is \eqref{eq:count}. For example, $f(5)\le6+30+9+5+2=52$. For large $q$ the inequality gives
+$f(q)=O(\varrho^q)$ with $\varrho=(3+\sqrt5)/2=2.618\dots$.
+\end{remark}
+
+\section{The subexponential bound}\label{sec:growth}
+
+\subsection{Three lemmas}
+
+The first lemma is Lovett's result on rectangles in which almost all entries are equal, with the proof of Rothvoss \cite{Ro}, adapted to our case.
+
+\begin{lemma}\label{lem:rectangle}
+Let $U$ be a set of $N$ vertices of a graph, let $g\ge1$, and let there be real vectors $\beta_u,\gamma_u$ for $u\in U$ with
+\[
+  |\beta_u|^2\le g,\qquad|\gamma_u|^2\le g,\qquad\ip{\beta_u}{\gamma_v}=1-2a_{uv}\qquad\text{for all }u,v\in U .
+\]
+Let $K\ge1$ and $t=\lceil\frac{\pi g}4\ln(2K)\rceil$. Then there are sets $X,Y\subseteq U$ with at least $4^{-t-1}N$ elements each such that $a_{uv}$ has the
+same value for all pairs $(u,v)\in X\times Y$ with at most $|X||Y|/K$ exceptions.
+\end{lemma}
+
+\begin{proof}
+All inner products $\ip{\beta_u}{\gamma_v}$ are $1$ or $-1$. Let $\varepsilon$ be the value that at least half of the $N^2$ pairs $(u,v)\in U\times U$ have. We call these
+pairs good and the others bad. Let $\xi$ be a random vector whose coordinates are independent with the standard normal distribution. We say that $u$ passes on
+the left if $\ip{\beta_u}\xi\ge0$, and that $v$ passes on the right if $\varepsilon\ip{\gamma_v}\xi\ge0$. If $\rho$ is the cosine of the angle between $\beta_u$ and
+$\gamma_v$, then both happen with probability $\frac14+\frac{\varepsilon\arcsin\rho}{2\pi}$ (Sheppard's formula). Since $|\ip{\beta_u}{\gamma_v}|=1$, we have
+$|\rho|\ge1/g$ and so $|\arcsin\rho|\ge1/g$. The sign of $\rho$ is $\varepsilon$ for a good pair and $-\varepsilon$ for a bad one. With $\delta=1/(2\pi g)$ the probability is
+therefore at least $\frac14+\delta$ for a good pair and at most $\frac14-\delta$ for a bad pair.
+
+Now take $t$ independent random vectors $\xi$. Let $X$ be the set of all $u\in U$ that pass on the left every time, and $Y$ the set of all $v\in U$ that pass on the
+right every time. A good pair belongs to $X\times Y$ with probability at least $(\frac14+\delta)^t$, and a bad pair with probability at most
+\[
+  \Bigl(\frac14-\delta\Bigr)^t=\Bigl(\frac{1-4\delta}{1+4\delta}\Bigr)^t\Bigl(\frac14+\delta\Bigr)^t\le e^{-8\delta t}\Bigl(\frac14+\delta\Bigr)^t
+  \le\frac1{2K}\Bigl(\frac14+\delta\Bigr)^t,
+\]
+because $8\delta t=4t/(\pi g)\ge\ln(2K)$. There are at least $N^2/2$ good and at most $N^2/2$ bad pairs. So the
+number of good pairs in $X\times Y$ minus $K$ times the number of bad pairs in $X\times Y$ has an expectation of at least
+\[
+  \frac{N^2}2\Bigl(\frac14+\delta\Bigr)^t\Bigl(1-\frac12\Bigr)\ge4^{-t-1}N^2 .
+\]
+Take an outcome for which the difference is at least this number. Then there are at most $|X||Y|/K$ bad pairs in $X\times Y$, and $|X||Y|\ge4^{-t-1}N^2$. As
+$|X|\le N$ and $|Y|\le N$, both sets have at least $4^{-t-1}N$ elements.
+\end{proof}
+
+\begin{lemma}\label{lem:sample}
+Let $H$ be a graph with $m$ vertices, let $0<c\le1$, and suppose that at least $r\ge1$ eigenvalues of $H$ are at most $-cm$. Let $s\ge64r^2/c^4$. Then $H$ has an
+induced subgraph with at most $s$ vertices and at least $r$ negative eigenvalues.
+\end{lemma}
+
+\begin{proof}
+If $m\le s$, we take $H$ itself. Let $m>s$. Let $x_1,\dots,x_r$ be orthonormal eigenvectors for eigenvalues $-\nu_1,\dots,-\nu_r$ with $cm\le\nu_i\le m$, and let
+$A=A(H)$. From $x_i=-\nu_i^{-1}Ax_i$ and the inequality of Cauchy and Schwarz we get
+\begin{equation}\label{eq:flat}
+  x_i(u)^2\le\frac m{(cm)^2}=\frac1{c^2m}\qquad\text{for all vertices }u .
+\end{equation}
+We choose a random set $S$ of vertices that contains every vertex with probability $p=s/(2m)$, independently. Let $B$ be the symmetric $r\times r$ matrix with the
+entries
+\[
+  B_{ij}=\sum_{u,w\in S}x_i(u)\,a_{uw}\,x_j(w) .
+\]
+Since $a_{uu}=0$, only pairs $u\ne w$ matter, and they are in $S$ with probability $p^2$. So the expectation of $B$ is the diagonal matrix $E$ with the entries
+$-p^2\nu_i$.
+
+\emph{Variance.} Fix $i$ and $j$. Let $C_{uw}=x_i(u)a_{uw}x_j(w)$ and $T_u=\sum_w(C_{uw}+C_{wu})$. The variance of $B_{ij}$ is the sum of $C_{uw}C_{u'w'}$ times the
+covariance of the events $u,w\in S$ and $u',w'\in S$, over all pairs of ordered pairs of different vertices. This covariance is $0$ if $\{u,w\}$ and $\{u',w'\}$ are
+disjoint, $p^3-p^4$ if they have exactly one common element, and $p^2-p^4$ if they are equal. The products $C_{uw}C_{u'w'}$ with $\{u,w\}=\{u',w'\}$ have the sum
+$D=\sum_{u,w}(C_{uw}^2+C_{uw}C_{wu})$. In $\sum_uT_u^2$ every product is counted once for each common element. So the products with exactly one common element have the
+sum $\sum_uT_u^2-2D$, and
+\[
+  \mathrm{Var}(B_{ij})=(p^3-p^4)\Bigl(\sum_uT_u^2-2D\Bigr)+(p^2-p^4)D=(p^3-p^4)\sum_uT_u^2+p^2(1-p)^2D .
+\]
+Here $D\le2\sum_{u,w}C_{uw}^2\le2\sum_{u,w}x_i(u)^2x_j(w)^2=2$. Since $x_i$ and $x_j$ are eigenvectors, $T_u=x_i(u)(Ax_j)(u)+x_j(u)(Ax_i)(u)=-(\nu_i+\nu_j)x_i(u)x_j(u)$, and
+\eqref{eq:flat} gives $\sum_uT_u^2\le(2m)^2\cdot\frac1{c^2m}=\frac{4m}{c^2}$. Therefore
+\[
+  \mathrm{Var}(B_{ij})\le\frac{4p^3m}{c^2}+2p^2 .
+\]
+
+\emph{Conclusion.} We have $pm=s/2\ge32r^2/c^4$. So $4r^2p^3m/c^2\le p^4c^2m^2/8$, and $2r^2p^2\le p^4c^2m^2/8$ because $p^2m^2\ge1024r^4/c^8\ge16r^2/c^2$. Hence the
+expected sum of the squares of all entries of $B-E$ is at most $p^4c^2m^2/4$. By Markov's inequality this sum is less than $p^4c^2m^2$ with probability at least $3/4$.
+Also $|S|\le s$ with probability at least $1/2$, since the expectation of $|S|$ is $s/2$. So there is a set $S$ with both properties. For this $S$ all eigenvalues of
+$B-E$ are smaller than $p^2cm$ in absolute value, and those of $E$ are at most $-p^2cm$. So the form of $B$ is negative for all vectors different from $0$. For real
+numbers $\eta_1,\dots,\eta_r$ that are not all $0$ let $\zeta$ be the restriction of $\sum_i\eta_ix_i$ to $S$. Then
+$\zeta^TA(H[S])\zeta=\sum_{i,j}\eta_iB_{ij}\eta_j<0$. In particular $\zeta\ne0$, so these vectors form a space of dimension $r$, and $\nm(H[S])\ge r$ by (F1).
+\end{proof}
+
+\begin{lemma}\label{lem:halves}
+Let $S_1$ and $S_2$ be disjoint sets of vertices of a graph $G$ such that all pairs or no pairs in $S_1\times S_2$ are edges. Then
+$\nm(G[S_1\cup S_2])\ge\nm(G[S_1])+\nm(G[S_2])-1$.
+\end{lemma}
+
+\begin{proof}
+By (F1) there is a space of dimension $\nm(G[S_1])+\nm(G[S_2])$ on which the form of the disjoint union of $G[S_1]$ and $G[S_2]$ is negative for $x\ne0$. The form of
+$G[S_1\cup S_2]$ is the same or arises from it by adding $2\sigma_1(x)\sigma_2(x)$, where $\sigma_i(x)$ is the sum of the coordinates of $x$ in $S_i$. In the second case we
+restrict the space to the vectors with $\sigma_1(x)=0$. This costs at most one dimension.
+\end{proof}
+
+\subsection{One step of the recursion}
+
+In this subsection $G$ is a graph with $\nm(G)\le q$. For integers $r,s\ge1$ we call a set $U$ of vertices \emph{$(r,s)$-bounded} if $\nm(G[S])<r$ for every $S\subseteq U$
+with $|S|\le s$. Subsets of $(r,s)$-bounded sets are $(r,s)$-bounded.
+
+\begin{proposition}\label{prop:halving}
+Let $r\ge2$ and $s\ge32r^2q^4$ be integers, and let $U$ be a nonempty $(r,2s)$-bounded set of vertices. Put
+\[
+  r'=\Bigl\lceil\frac{r+1}2\Bigr\rceil,\qquad g=9+8\sqrt{r-1},\qquad K=37s^2,\qquad t=\Bigl\lceil\frac{\pi g}4\ln(2K)\Bigr\rceil .
+\]
+Then $U$ contains an $(r',s)$-bounded set $U'$ with $|U'|\ge|U|/(12\cdot4^{t+1})$.
+\end{proposition}
+
+\begin{proof}
+Let $m=|U|$ and $H=G[U]$.
+
+\emph{Short vectors.} Let $-\nu_1,-\nu_2,\dots$ be the negative eigenvalues of $H$. By (F1) there are at most $q$ of them. Fewer than $r$ of the numbers $\nu_j$ are at least
+$m/q$. Otherwise Lemma~\ref{lem:sample} with $c=1/q$ and with $2s\ge64r^2q^4$ in the place of $s$ gives a set $S\subseteq U$ with $|S|\le2s$ and $\nm(G[S])\ge r$, but $U$ is
+$(r,2s)$-bounded. We write $A(H)=Y-W$, where $Y$ and $W$ are the positive semidefinite matrices that come from the positive and from the negative eigenvalues. The diagonal of
+$A(H)$ is $0$, so $Y_{uu}=W_{uu}=:w_u$. The sum of the $\nu_j^2$ is at most $\tr A(H)^2\le m^2$. Therefore
+\[
+  \sum_{u\in U}w_u=\tr W=\sum_j\nu_j\le\sqrt{r-1}\,\Bigl(\sum_j\nu_j^2\Bigr)^{1/2}+q\cdot\frac mq\le\bigl(\sqrt{r-1}+1\bigr)m .
+\]
+So the set $U_1$ of all $u\in U$ with $w_u\le2(\sqrt{r-1}+1)$ has at least $m/2$ elements. There are vectors $y_u$ and $z_u$ with $Y_{uv}=\ip{y_u}{y_v}$ and
+$W_{uv}=\ip{z_u}{z_v}$. We put
+\[
+  \beta_u=(1,\sqrt2\,y_u,\sqrt2\,z_u),\qquad\gamma_u=(1,-\sqrt2\,y_u,\sqrt2\,z_u) .
+\]
+Then $\ip{\beta_u}{\gamma_v}=1-2Y_{uv}+2W_{uv}=1-2a_{uv}$, and $|\beta_u|^2=|\gamma_u|^2=1+4w_u\le g$ for $u\in U_1$.
+
+\emph{A rectangle.} Lemma~\ref{lem:rectangle} gives sets $X,Y\subseteq U_1$. Let $M$ be the number of elements of the smaller one, so $M\ge4^{-t-1}m/2$. If $M\le2$, then
+$m\le4\cdot4^{t+1}$, and we can take a single vertex for $U'$. Now let $M\ge3$. If we choose subsets of $X$ and $Y$ with exactly $M$ elements at random, the expected number of
+exceptions between them is at most $M^2/K$. So we may assume that $|X|=|Y|=M$ and that there are at most $M^2/K$ exceptions. We divide $X\cap Y$ into two parts whose sizes
+differ by at most $1$, and take one part away from $X$ and the other one from $Y$. This gives disjoint sets $X_1$ and $Y_1$ with at least $\lfloor M/2\rfloor\ge M/3$ elements each
+and with at most $M^2/K$ exceptions in $X_1\times Y_1$.
+
+\emph{One side is simpler.} We choose as many disjoint sets $S\subseteq X_1$ with $|S|\le s$ and $\nm(G[S])\ge r'$ as possible, and in the same way as many as possible in $Y_1$.
+Suppose that the sets in $X_1$ cover at least half of $X_1$ and those in $Y_1$ at least half of $Y_1$. Then there are at least $|X_1|/(2s)$ sets in $X_1$ and at least
+$|Y_1|/(2s)$ sets in $Y_1$. This makes at least
+\[
+  \frac{|X_1||Y_1|}{4s^2}\ge\frac{M^2}{36s^2}>\frac{M^2}{37s^2}=\frac{M^2}K
+\]
+pairs $S_1\subseteq X_1$, $S_2\subseteq Y_1$. The products $S_1\times S_2$ are disjoint, so one of them contains no exception. By Lemma~\ref{lem:halves} the set $S_1\cup S_2$ has at least
+$2r'-1\ge r$ negative eigenvalues. It has at most $2s$ elements, and this contradicts the assumption that $U$ is $(r,2s)$-bounded.
+
+So in $X_1$ or in $Y_1$ more than half of the vertices are not covered. Let $U'$ be the set of these vertices. Since the choice of the sets $S$ cannot be extended, $U'$ is
+$(r',s)$-bounded. It has at least $M/6\ge4^{-t-1}m/12$ elements.
+\end{proof}
+
+\subsection{The proof of Theorem~\ref{thm:growth}}
+
+Let $q\ge2$, and let $G$ be a graph with $n$ vertices and $k(G)\le q$. Let $L=\lceil\log_2q\rceil$, $r_0=q+1$ and $r_{i+1}=\lceil(r_i+1)/2\rceil$. Then
+$r_{i+1}-1=\lceil(r_i-1)/2\rceil$, so $r_i-1=\lceil q/2^i\rceil$, and $r_L=2$. Let
+\[
+  s_i=2^{L-i}\cdot64(q+1)^2q^4\qquad(0\le i\le L) .
+\]
+The set $U_0$ of all vertices is $(r_0,s_0)$-bounded, because $\nm(G)\le q$. For $0\le i<L$ we apply Proposition~\ref{prop:halving} to $U_i$ with $r=r_i$ and $s=s_{i+1}$. This is
+possible since $2s_{i+1}=s_i$ and $s_{i+1}\ge64(q+1)^2q^4\ge32r_i^2q^4$. We get an $(r_{i+1},s_{i+1})$-bounded set $U_{i+1}\subseteq U_i$. If $t_i$ is the number $t$ of this
+step, then
+\begin{equation}\label{eq:total}
+  n\le|U_L|\prod_{i=0}^{L-1}12\cdot4^{t_i+1} .
+\end{equation}
+
+\emph{The last set.} We show that $|U_L|\le2q$. The set $U_L$ is $(2,s_L)$-bounded and $s_L\ge4$. So no induced subgraph of $G[U_L]$ with at most four vertices has two negative
+eigenvalues. The triangle has the eigenvalues $2,-1,-1$, two disjoint edges have $1,1,-1,-1$, and the path with four vertices has $(\pm1\pm\sqrt5)/2$. So none of these three
+graphs is an induced subgraph of $G[U_L]$. A shortest odd cycle with at least five vertices would contain an induced path with four vertices. So $G[U_L]$ is bipartite. If two
+vertices in the same component, but in different classes, were not adjacent, then a shortest path between them would begin with an induced path with four vertices. So every
+component is a complete bipartite graph or a single vertex. Since there are no two disjoint edges as an induced subgraph, at most one component has an edge. Hence $U_L$ contains at
+least $|U_L|/2$ vertices without an edge between them. These have only the eigenvalue $0$, so there are at most $k(G)\le q$ of them.
+
+\emph{The size of the product.} The numbers $s_i$ are at most $2q\cdot64(q+1)^2q^4$, so $\ln(2K)=\ln(74s_{i+1}^2)\le C_1\log q$ and $t_i\le C_2(1+\sqrt{r_i-1})\log q$ with
+absolute constants $C_1$ and $C_2$. Since $r_i-1\le q/2^i+1$,
+\[
+  \sum_{i=0}^{L-1}\sqrt{r_i-1}\le L+\sqrt q\sum_{i=0}^\infty2^{-i/2}\le L+3.5\sqrt q .
+\]
+From \eqref{eq:total} we get $\log_2n\le\log_2(2q)+\sum_{i<L}\bigl(\log_212+2(t_i+1)\bigr)\le C\sqrt q\log q$, because $L\le1+\log_2q$. This proves the bound for $f(q)$. The bound for
+the number of positive eigenvalues follows with Lemma~\ref{lem:basic}(d).\qed
+
+\begin{remark}
+(a) About $G$ we have used only that the entries of $A(G)$ are $0$ or $1$, that the diagonal is $0$, and that $\nm(G)\le q$. The assumption $k(G)\le q$ is needed only for the last
+set.
+
+(b) We have not tried to find a small constant $C$. For small $q$ the bounds in Section~\ref{sec:small} are much better.
+
+(c) Without Lemma~\ref{lem:sample} one still has $\tr W\le\sqrt q\,m$ in every step. Then $s_L=4$ is large enough, and the same proof gives the weaker bound
+$2^{O(\sqrt q\log^2q)}$.
+
+(d) A graph is called twin-free if no two vertices have the same neighbors. Torga\v{s}ev proved that for every $q$ there are only finitely many twin-free graphs with $q$ negative
+eigenvalues, and Basso \cite{B} showed that they have at most $2^{R(q+2,q+2)}$ vertices. A twin-free graph of rank $\varrho$ has $O(2^{\varrho/2})$ vertices by a theorem of Kotlov and
+Lov\'asz \cite{KL}. Since a graph with $q$ negative eigenvalues has rank at most $f(q)$, Theorem~\ref{thm:growth} improves Basso's bound to $2^{2^{O(\sqrt q\log q)}}$.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+(1) Is $f(q)$ bounded by a polynomial in $q$? This is the question of \cite{AEKPT} and \cite{EKPS}. The known lower bounds are powers of $q$.
+
+(2) Can the logarithm in Theorem~\ref{thm:growth} be removed? For matrices of rank $r$ Sudakov and Tomon \cite{ST} removed it from Lovett's bound, but their argument uses the rank,
+and our matrices have large rank. Balla, Hambardzumyan and Tomon \cite[Section 4]{BHT} have a version of Lemma~\ref{lem:rectangle} for matrices with a bounded factorization norm. It
+contains the same logarithm. A preprint of December 2026 \cite{Lu} announces a much better bound than Lovett's for matrices of small rank. We do not know whether its
+method can be used here.
+
+(3) What is the best factor $c(q)$ in \eqref{eq:main}? By Section~\ref{sec:inequality} it lies between $(q+1)(q-2)/2$ and $(q+1)(q+2)/2$ for $q\ge4$.
+
+(4) What is $\NPO(7)$? We know that it is at least $29$ and at most $50$. For $n\le35$ and $q=6$ inequality \eqref{eq:main} says nothing more than the inequality of Cauchy and Schwarz.
+
+\section{Programs}\label{sec:programs}
+
+Two programs in Python are in the ancillary files. They need no other packages and run for a few seconds. The program \file{verify.py} proves all rows of
+Table~\ref{tab:bounds} by comparisons of integers, and shows that one of the conditions \eqref{eq:slope} and \eqref{eq:det} fails if $n$ is replaced by $n-1$. It also tests
+inequality \eqref{eq:main} on all graphs with at most five vertices, on random graphs and on the graphs $K(m,2)$ and $W(7)$, the formula for the variance in
+Lemma~\ref{lem:sample} for $40$ matrices with fractions and all subsets, Lemma~\ref{lem:halves} for $1500$ pairs of graphs, the last step of the proof of
+Theorem~\ref{thm:growth} for all graphs with at most five vertices, and the numbers $r_i$ and $s_i$.
+
+The program \file{second\_check.py} shares no code with it. It computes the table with logarithms of $50$ digits, checks every rounding in the example $\NPO(7)\le50$, counts signs of
+eigenvalues by elimination in fractions, tests \eqref{eq:main} with intervals that contain the eigenvalues, and takes random sets as in Lemma~\ref{lem:sample} for two graphs. Apart
+from the table, the proofs in this paper do not depend on the programs. Theorem~\ref{thm:growth} says nothing about graphs that are small enough for a test.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ABDLR}
+J. Acevedo, G. Blekherman, S. Debus, S. Lee, and C. Riener, Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ
+Conjecture, preprint, 16 December 2026. \href{https://arxiv.org/abs/2612.26932}{arXiv:2612.26932}.
+
+\bibitem{ACK}
+S. Akbari, P. J. Cameron, and G. B. Khosrovshahi, Ranks and signatures of adjacency matrices, unpublished manuscript, 2004.
+
+\bibitem{AEKPT}
+S. Akbari, C. Elphick, H. Kumar, S. Pragada, and Q. Tang, A new conjecture on the inertia of graphs, \emph{Discrete Math.} \textbf{349} (2026), 114953.
+\href{https://arxiv.org/abs/2508.01163}{arXiv:2508.01163}.
+
+\bibitem{BHT}
+I. Balla, L. Hambardzumyan, and I. Tomon, Factorization norms and an inverse theorem for MaxCut, preprint, 2025.
+\href{https://arxiv.org/abs/2506.23989}{arXiv:2506.23989}.
+
+\bibitem{BRST}
+I. Balla, E. R\"aty, B. Sudakov, and I. Tomon, Note on the second eigenvalue of regular graphs, preprint, 2023.
+\href{https://arxiv.org/abs/2311.07629}{arXiv:2311.07629}.
+
+\bibitem{B}
+G. Basso, False-twin-free graphs with a fixed number of negative eigenvalues, \emph{Linear Algebra Appl.} \textbf{618} (2021), 144-149.
+\href{https://doi.org/10.1016/j.laa.2021.02.004}{doi:10.1016/j.laa.2021.02.004}.
+
+\bibitem{BR}
+F. K. Bell and P. Rowlinson, On the multiplicities of graph eigenvalues, \emph{Bull. London Math. Soc.} \textbf{35} (2003), 401-408.
+
+\bibitem{BH}
+A. E. Brouwer and W. H. Haemers, \emph{Spectra of graphs}, Springer, New York, 2012.
+
+\bibitem{CFJK}
+Z. B. Charles, M. Farber, C. R. Johnson, and L. Kennedy-Shaffer, Nonpositive eigenvalues of the adjacency matrix and lower bounds for Laplacian eigenvalues,
+\emph{Discrete Math.} \textbf{313} (2013), 1441-1451. \href{https://arxiv.org/abs/1108.4810}{arXiv:1108.4810}.
+
+\bibitem{DGS}
+P. Delsarte, J. M. Goethals, and J. J. Seidel, Spherical codes and designs, \emph{Geom. Dedicata} \textbf{6} (1977), 363-388.
+
+\bibitem{EKPS}
+C. Elphick, H. Kumar, S. Pragada, and T. Jung Spier, Resolution of a problem of Mohar on non-positive inertia, preprint, 6 September 2026.
+\href{https://arxiv.org/abs/2609.06319}{arXiv:2609.06319}.
+
+\bibitem{Ih}
+F. Ihringer, Approximately strongly regular graphs, \emph{Discrete Math.} \textbf{346} (2023), 113299.
+\href{https://arxiv.org/abs/2205.05792}{arXiv:2205.05792}.
+
+\bibitem{Ir}
+D. Ireland, Every graph on 22 vertices has at least six nonpositive eigenvalues, companion paper, preprint, December 2026.
+
+\bibitem{JMTZ}
+Z. Jin, A. Milojevi\'c, I. Tomon, and S. Zhang, From small eigenvalues to large cuts, and Chowla's cosine problem, preprint, 2025.
+\href{https://arxiv.org/abs/2509.03490}{arXiv:2509.03490}.
+
+\bibitem{KL}
+A. Kotlov and L. Lov\'asz, The rank and size of graphs, \emph{J. Graph Theory} \textbf{23} (1996), 185-189.
+
+\bibitem{L}
+S. Lovett, Communication is bounded by root of rank, \emph{J. ACM} \textbf{63} (2016), no. 1, Art. 1.
+\href{https://arxiv.org/abs/1306.1877}{arXiv:1306.1877}.
+
+\bibitem{Lu}
+J. Luo, A subpolynomial bound for the log-rank problem, preprint, 16 December 2026.
+\href{https://hexagonmath.org/abs/2612.02635v1}{hexagon:2612.02635}.
+
+\bibitem{NW}
+N. Nisan and A. Wigderson, On rank vs. communication complexity, \emph{Combinatorica} \textbf{15} (1995), 557-565.
+
+\bibitem{R}
+S. P. Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1, revision 18, 24 April 2026.
+\url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1}.
+
+\bibitem{Ro}
+T. Rothvoss, A direct proof for Lovett's bound on the communication complexity of low rank matrices, preprint, 2014.
+\href{https://arxiv.org/abs/1409.6366}{arXiv:1409.6366}.
+
+\bibitem{ST}
+B. Sudakov and I. Tomon, Matrix discrepancy and the log-rank conjecture, \emph{Math. Program.} \textbf{212} (2025), 567-579.
+\href{https://arxiv.org/abs/2311.18524}{arXiv:2311.18524}.
+
+\bibitem{T}
+A. Torga\v{s}ev, On the numbers of positive and negative eigenvalues of a graph, \emph{Publ. Inst. Math. (Beograd) (N.S.)} \textbf{51(65)} (1992), 25-28.
+
+\end{thebibliography}
+
+\end{document}

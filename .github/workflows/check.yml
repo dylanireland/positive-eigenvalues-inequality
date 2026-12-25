@@ -1,0 +1,25 @@
+name: check the paper
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: The table in whole numbers, and tests of the inequality and the lemmas
+        run: python3 verify.py
+      - name: The same with other methods
+        run: python3 second_check.py

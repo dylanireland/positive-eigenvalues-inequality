@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Graphs with few negative eigenvalues"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Let f(q) be the largest number of vertices of a graph whose adjacency matrix has at most q nonpositive
+  eigenvalues. This repository has a paper that proves f(q) <= 2^(C sqrt(q) log q) for q >= 2, where the earlier
+  upper bounds were exponential, and an inequality for the positive eigenvalues of a graph that gives explicit
+  bounds for small q. Two programs check the table of these bounds in whole numbers and test the lemmas on small
+  graphs. Not peer reviewed. The programs are under the MIT License. The paper and the text are under the Creative
+  Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - adjacency matrix
+  - graph eigenvalues
+  - inertia of a graph
+  - log-rank problem

@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.07602"
 license: MIT
 abstract: >-
   Let f(q) be the largest number of vertices of a graph whose adjacency matrix has at most q nonpositive

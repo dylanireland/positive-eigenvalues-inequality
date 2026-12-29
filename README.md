@@ -6,6 +6,8 @@ Every graph has a list of eigenvalues, some of them positive, some negative, som
 only a few of its eigenvalues are not positive? The paper in this repository, [paper.tex](paper.tex), gives new upper bounds. The
 general one is the first that we know that does not grow exponentially.
 
+The paper is on Hexagon: [hexagon:2612.07602](https://hexagonmath.org/2612.07602).
+
 ## The question
 
 Take some points and connect some pairs of them by lines. This is a graph. Write down a square table with a 1 for every connected

@@ -50,6 +50,17 @@ exponentially. Whether there is a bound like q^10 or any other fixed power is an
 The value f(5) = 21 is from a companion paper, "Every graph on 22 vertices has at least six nonpositive eigenvalues", which uses a
 computer search. The rest does not depend on it.
 
+## Other work of December 2026
+
+- L. Eriksson gave graphs that show that f(q) is at least about the power 5/2 of q for infinitely many q (9 December) [8], more than
+  the 7/3 above.
+- After the first version of this paper J. J. Gebendorfer announced the bound f(q) <= 2^(12 sqrt(q)), without the logarithm (29
+  December) [9]. This would answer question (2) of the paper.
+- After the first version of this paper S. Lee reported better bounds for small cases, among them NPO(7) = 29 and NPO(8) <= 46 with a
+  computer (29 December) [10]. The first of these would answer question (4) of the paper.
+
+These proofs were not checked here.
+
 ## The idea of the proofs
 
 The table of 0 and 1 is a difference of two parts, one for the positive and one for the negative eigenvalues. If there are only q
@@ -97,6 +108,11 @@ How the work was made is stated in the Acknowledgments of the paper.
 6. S. Lovett, [Communication is bounded by root of rank](https://arxiv.org/abs/1306.1877), *Journal of the ACM* 63 (2016), no. 1, Art. 1.
 7. T. Rothvoss, [A direct proof for Lovett's bound on the communication complexity of low rank
    matrices](https://arxiv.org/abs/1409.6366), preprint, 2014.
+8. L. Eriksson, [Surpassing the 7/3 exponent in Mohar's non-positive inertia
+   problem](https://airr.science/papers/ARR-2026-28S3JEY7CG9T0TQX), working paper, 9 December 2026.
+9. J. J. Gebendorfer, [Weighted independent sets in graphs with few negative
+   eigenvalues](https://doi.org/10.5281/zenodo.25733803), preprint, 29 December 2026.
+10. S. Lee, [Nonpositive eigenvalues of graphs](https://github.com/TheNitromeFan/npo), notes and programs, 29 December 2026.
 
 The paper has the full list of references.
 

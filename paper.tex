@@ -89,7 +89,9 @@ that $f(5)=21$.
 
 Mohar asked whether $f(q)=O(q^2)$. In September 2026 Elphick, Kumar, Pragada and Jung Spier \cite[Theorem 1.5]{EKPS} showed that this is
 not so: for infinitely many $q$ there are graphs with $q$ negative eigenvalues, without the eigenvalue $0$, that have at least
-$c\,q^{7/3}$ positive ones. From above much less was known. According to \cite{EKPS}, only an upper bound that is exponential in $q$ was
+$c\,q^{7/3}$ positive ones. They also mention, without proof, a family of order $q^{8/3}$ \cite[Section 4]{EKPS}. A working paper of Eriksson
+\cite{Er} of 9 December 2026 gives an explicit family of order
+$q^{5/2}$. From above much less was known. According to \cite{EKPS}, only an upper bound that is exponential in $q$ was
 known. Bounds of this kind follow from \eqref{eq:known}, and the best one that we know uses that $R(k,k)\le3.8^k$ for large $k$,
 see \cite[Section 2]{R}. Whether $f(q)$ is bounded by a polynomial in $q$ is posed as a problem in \cite{AEKPT} and \cite{EKPS}.
 
@@ -101,6 +103,8 @@ graph with $q\ge2$ negative eigenvalues has at most $2^{C\sqrt q\log q}$ positiv
 \end{theorem}
 
 We do not know an earlier upper bound that is not exponential in $q$. The theorem does not decide whether there is a polynomial bound.
+After the first version of this paper Gebendorfer \cite{Ge} (29 December 2026)
+announced the better bound $f(q)\le2^{12\sqrt q}$, without the logarithm; we have read only the abstract.
 
 \begin{theorem}\label{thm:inequality}
 Let $G$ be a graph with at least one edge, let $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_p$ be its positive eigenvalues, and let $q$ be the
@@ -123,7 +127,9 @@ right side is $6\cdot2\cdot(\sqrt5-1)^2/4=4.583\dots$.
 
 Part (a) uses the value $f(4)=15$ from \cite{CFJK}. Part (b) uses the value $f(5)=21$ from the companion paper \cite{Ir}, which is a computer
 result. The other results of this paper do not depend on \cite{Ir}. Table~\ref{tab:bounds} compares the two parts with the bounds from Ramsey numbers
-and goes a little further. Theorem~\ref{thm:growth} is proved in Section~\ref{sec:growth}, which does not need Sections~\ref{sec:inequality}
+and goes a little further. After the first version of this paper Lee \cite{Lee} (29 December 2026) reported better bounds, which we have not checked:
+$f(5)\le24$, $f(6)\le39$ and $f(7)\le62$ by another method without an enumeration of graphs,
+and $f(6)=28$ and $f(7)\le45$ with a computer. Lee also gives a graph that shows $f(7)\ge37$. Theorem~\ref{thm:growth} is proved in Section~\ref{sec:growth}, which does not need Sections~\ref{sec:inequality}
 and~\ref{sec:small}.
 
 \subsection{Methods and related work}\label{sec:related}
@@ -600,14 +606,14 @@ Lov\'asz \cite{KL}. Since a graph with $q$ negative eigenvalues has rank at most
 
 (1) Is $f(q)$ bounded by a polynomial in $q$? This is the question of \cite{AEKPT} and \cite{EKPS}. The known lower bounds are powers of $q$.
 
-(2) Can the logarithm in Theorem~\ref{thm:growth} be removed? For matrices of rank $r$ Sudakov and Tomon \cite{ST} removed it from Lovett's bound, but their argument uses the rank,
+(2) Can the logarithm in Theorem~\ref{thm:growth} be removed? Gebendorfer \cite{Ge} has since announced that it can. When this question was written, we knew the following. For matrices of rank $r$ Sudakov and Tomon \cite{ST} removed it from Lovett's bound, but their argument uses the rank,
 and our matrices have large rank. Balla, Hambardzumyan and Tomon \cite[Section 4]{BHT} have a version of Lemma~\ref{lem:rectangle} for matrices with a bounded factorization norm. It
 contains the same logarithm. A preprint of December 2026 \cite{Lu} announces a much better bound than Lovett's for matrices of small rank. We do not know whether its
 method can be used here.
 
 (3) What is the best factor $c(q)$ in \eqref{eq:main}? By Section~\ref{sec:inequality} it lies between $(q+1)(q-2)/2$ and $(q+1)(q+2)/2$ for $q\ge4$.
 
-(4) What is $\NPO(7)$? We know that it is at least $29$ and at most $50$. For $n\le35$ and $q=6$ inequality \eqref{eq:main} says nothing more than the inequality of Cauchy and Schwarz.
+(4) What is $\NPO(7)$? It is at least $29$ by \eqref{eq:known} and at most $50$ by Theorem~\ref{thm:small}(b). Lee \cite{Lee} has since reported a computer-assisted proof of $\NPO(7)=29$ and presents it for further scrutiny. For $n\le35$ and $q=6$ inequality \eqref{eq:main} says nothing more than the inequality of Cauchy and Schwarz.
 
 \section{Programs}\label{sec:programs}
 
@@ -667,6 +673,14 @@ P. Delsarte, J. M. Goethals, and J. J. Seidel, Spherical codes and designs, \emp
 C. Elphick, H. Kumar, S. Pragada, and T. Jung Spier, Resolution of a problem of Mohar on non-positive inertia, preprint, 6 September 2026.
 \href{https://arxiv.org/abs/2609.06319}{arXiv:2609.06319}.
 
+\bibitem{Er}
+L. Eriksson, Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: non-singular $\Omega(k^{5/2})$ NEPS graphs, clique-splitting compression, and the discrete Chebyshev-Markov law, working paper, 9 December 2026.
+\href{https://airr.science/papers/ARR-2026-28S3JEY7CG9T0TQX}{airr.science, ARR-2026-28S3JEY7CG9T0TQX}.
+
+\bibitem{Ge}
+J. J. Gebendorfer, Weighted independent sets in graphs with few negative eigenvalues, preprint, 29 December 2026.
+\href{https://doi.org/10.5281/zenodo.25733803}{doi:10.5281/zenodo.25733803}.
+
 \bibitem{Ih}
 F. Ihringer, Approximately strongly regular graphs, \emph{Discrete Math.} \textbf{346} (2023), 113299.
 \href{https://arxiv.org/abs/2205.05792}{arXiv:2205.05792}.
@@ -680,6 +694,10 @@ Z. Jin, A. Milojevi\'c, I. Tomon, and S. Zhang, From small eigenvalues to large 
 
 \bibitem{KL}
 A. Kotlov and L. Lov\'asz, The rank and size of graphs, \emph{J. Graph Theory} \textbf{23} (1996), 185-189.
+
+\bibitem{Lee}
+S. Lee, Nonpositive eigenvalues of graphs, notes and programs, 29 December 2026.
+\href{https://github.com/TheNitromeFan/npo}{github.com/TheNitromeFan/npo}.
 
 \bibitem{L}
 S. Lovett, Communication is bounded by root of rank, \emph{J. ACM} \textbf{63} (2016), no. 1, Art. 1.
